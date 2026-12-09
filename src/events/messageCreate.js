@@ -31,9 +31,15 @@ const STICKY_CONFIG = {
   },
   '1576078383824109576': {
     title: '・❥ Self-promo rules!',
-    description: '・❥ No spamming. Cool down is 1hr for a reason.・❥ All previous rules apply here, too.・❥ Do not promote scams here. Anything involving selling in-game currency (robux.) or gambling will not be tolorated, and will be deleted. ・❥ Be respectful!・❥ No more than 4 images PER POST.',
+    description: '・❥ No spamming. Cool down is 1hr for a reason. All previous rules apply here, too. Do not promote scams here. Anything involving selling in-game currency (robux.) or gambling will not be tolorated, and will be deleted. Be respectful! No more than 4 images PER POST.',
     color: '#57F287',
   },
+  '1580165819151679588': {
+    title: 'Count Guidelines!',
+    description: 'The counting game is now active using the Binary system. Players must count up from 1 and may not post two numbers in a row.',
+    color: '#579af2',
+  },
+  
 };
 
 export default {
