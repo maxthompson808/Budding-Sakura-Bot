@@ -61,7 +61,6 @@ export default {
                             { name: 'Member Count', value: guild.memberCount.toString(), inline: true }
                         )
                         .setTimestamp()
-                        .setFooter({ text: embedFooter });
 
                     if (typeof welcomeConfig.leaveEmbed?.image === 'string') {
                         embed.setImage(welcomeConfig.leaveEmbed.image);
