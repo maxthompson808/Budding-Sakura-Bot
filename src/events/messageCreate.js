@@ -1,4 +1,4 @@
-import { Events } from 'discord.js';
+import { Events, EmbedBuilder } from 'discord.js';
 import { logger } from '../utils/logger.js';
 import { getLevelingConfig, getUserLevelData } from '../services/leveling/leveling.js';
 import { addXp } from '../services/leveling/xpSystem.js';
@@ -21,12 +21,43 @@ import {
 
 const MESSAGE_XP_RATE_LIMIT_ATTEMPTS = 12;
 const MESSAGE_XP_RATE_LIMIT_WINDOW_MS = 10000;
+const stickyMessages = new Map();
+
+const STICKY_CONFIG = {
+  '1576078383593553964': {
+    title: '*ੈ✩‧₊˚',
+    description: 'Check the pinned message!',
+    color: '#5865F2',
+  },
+  '1576078383824109576': {
+    title: '・❥ Self-promo rules!',
+    description: '・❥ No spamming. Cool down is 1hr for a reason.・❥ All previous rules apply here, too.・❥ Do not promote scams here. Anything involving selling in-game currency (robux.) or gambling will not be tolorated, and will be deleted. ・❥ Be respectful!・❥ No more than 4 images PER POST.',
+    color: '#57F287',
+  },
+};
 
 export default {
   name: Events.MessageCreate,
   async execute(message, client) {
     try {
       if (message.author.bot || !message.guild) return;
+
+      const stickyData = STICKY_CONFIG[message.channel.id];
+      if (stickyData) {
+        const lastStickyId = stickyMessages.get(message.channel.id);
+        if (lastStickyId) {
+          const oldMsg = await message.channel.messages.fetch(lastStickyId).catch(() => null);
+          if (oldMsg) await oldMsg.delete().catch(() => null);
+        }
+
+        const embed = new EmbedBuilder()
+          .setTitle(stickyData.title)
+          .setDescription(stickyData.description)
+          .setColor(stickyData.color);
+
+        const sent = await message.channel.send({ embeds: [embed] });
+        stickyMessages.set(message.channel.id, sent.id);
+      }
 
       logger.debug(`Message received from ${message.author.tag}: ${message.content}`);
 
