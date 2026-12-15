@@ -29,6 +29,11 @@ const STICKY_CONFIG = {
     description: 'Check the pinned message!',
     color: '#5865F2',
   },
+  '1576078383593553962': {
+    title: 'Colors!!',
+    description: 'https://cdn.colorchan.com/colorLists/9882e38a-6a59-48d7-a901-2764ac2bf81c.webp',
+    color: '#57F287',
+  },
   '1576078383824109576': {
     title: '・❥ Self-promo rules!',
     description: '・❥ No spamming. Cool down is 1hr for a reason. All previous rules apply here, too. Do not promote scams here. Anything involving selling in-game currency (robux.) or gambling will not be tolorated, and will be deleted. Be respectful! No more than 4 images PER POST.',
