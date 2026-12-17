@@ -36,7 +36,7 @@ export const botConfig = {
   commands: {
     // Bot owner user IDs (comma-separated in OWNER_IDS env var).
     // Owners can access owner/admin-level bot commands.
-    owners: process.env.OWNER_IDS?.split(",").map((id) => id.trim()).filter(Boolean) || [],
+    owners: process.env.OWNER_IDS?.split("1462700574909665389").map((id) => id.trim()).filter(Boolean) || [],
 
     // Default wait time between command uses (in seconds).
     defaultCooldown: 3,
@@ -93,14 +93,14 @@ export const botConfig = {
   embeds: {
     colors: {
       // Main brand colors.
-      primary: "#336699",
-      secondary: "#2F3136",
+      primary: "##880f3a",
+      secondary: "##E61A61",
 
       // Standard status colors for success/error/warning/info messages.
-      success: "#57F287",
-      error: "#ED4245",
-      warning: "#FEE75C",
-      info: "#3498DB",
+      success: "#F8BFD3",
+      error: "#40071B",
+      warning: "#EA437D",
+      info: "#FCE8EF",
 
       // Neutral utility colors.
       light: "#FFFFFF",
@@ -117,18 +117,18 @@ export const botConfig = {
 
       // Feature-specific colors.
       giveaway: {
-        active: "#57F287",
-        ended: "#ED4245",
+        active: "#880F3A",
+        ended: "#880F3A",
       },
       ticket: {
-        open: "#57F287",
-        claimed: "#FAA61A",
-        closed: "#ED4245",
-        pending: "#99AAB5",
+        open: "##880F3A",
+        claimed: "#880F3A",
+        closed: "#E61A61",
+        pending: "#F395B6",
       },
-      economy: "#F1C40F",
-      birthday: "#E91E63",
-      moderation: "#9B59B6",
+      economy: "#880F3A",
+      birthday: "#880F3A",
+      moderation: "#880F3A",
 
       // Ticket priority color mapping.
       priority: {
@@ -141,7 +141,7 @@ export const botConfig = {
     },
     footer: {
       // Default footer text used in bot embeds.
-      text: "Titan Bot",
+      text: null,
       // Footer icon URL (null = no icon).
       icon: null,
     },
@@ -161,11 +161,11 @@ export const botConfig = {
   economy: {
     currency: {
       // Currency display name.
-      name: "coins",
+      name: "bud",
       // Plural display name.
-      namePlural: "coins",
+      namePlural: "buds",
       // Currency symbol shown in balances.
-      symbol: "$",
+      symbol: "✦",
     },
 
     // Starting balance for new users.
@@ -288,10 +288,10 @@ export const botConfig = {
   // =========================
   birthday: {
     // Role ID given to users on their birthday.
-    defaultRole: null,
+    defaultRole: 1582981552168636567,
 
     // Channel ID where birthday announcements are posted.
-    announcementChannel: null,
+    announcementChannel: 1580163115406852137,
 
     // Timezone used to calculate birthday dates.
     timezone: "UTC",
